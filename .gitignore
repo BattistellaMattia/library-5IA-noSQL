@@ -1,0 +1,14 @@
+# Dipendenze Node
+node_modules/
+
+# Variabili d'ambiente — NON pubblicare mai questo file
+.env
+
+# Log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Sistemi operativi
+.DS_Store
+Thumbs.db

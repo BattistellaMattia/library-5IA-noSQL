@@ -1,0 +1,21 @@
+extends layout
+
+block content
+  h1= title
+  
+  if book_list.length
+    ul
+      each book in book_list
+        li
+          if book.image && book.image.data
+            img(src='data:' + book.image.contentType + ';base64,' + book.image.data.toString('base64') width='50' style='vertical-align: middle; margin-right: 10px;')
+          a(href=book.url) #{book.title}
+          |  (#{book.author.name}) ISBN : #{book.isbn}
+          br
+          |  Commento : #{book.comment}
+          if book.avgRating
+            span(style='margin-left:10px; font-weight:bold') Voto medio: #{book.avgRating} ⭐
+          else
+            span(style='margin-left:10px; font-style:italic') (Nessuna valutazione)
+  else
+    p There are no books.
